@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalculadoraAguiluz.MainPage"
+             BackgroundColor="Black">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Button">
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontAttributes" Value="None" />
+                <Setter Property="CornerRadius" Value="45" />
+                <Setter Property="HeightRequest" Value="90" />
+                <Setter Property="WidthRequest" Value="90" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="NumericButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#191919" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+            <Style x:Key="OperatorButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#191919" />
+                <Setter Property="TextColor" Value="#63C654" />
+                <Setter Property="FontSize" Value="32" />
+            </Style>
+
+            <Style x:Key="ClearButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#191919" />
+                <Setter Property="TextColor" Value="#E57373" />
+            </Style>
+
+            <Style x:Key="EqualsButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#2E7D32" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="34" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="2*, Auto, Auto, Auto, Auto, Auto"
+          ColumnDefinitions="*, *, *, *"
+          Padding="16, 24"
+          RowSpacing="14"
+          ColumnSpacing="14">
+
+        <Label x:Name="ResultLabel"
+               Text="123,456"
+               TextColor="White"
+               FontSize="56"
+               HorizontalTextAlignment="End"
+               VerticalTextAlignment="End"
+               LineBreakMode="NoWrap"
+               Padding="10, 0, 15, 30"
+               Grid.Row="0" 
+               Grid.Column="0"
+               Grid.ColumnSpan="4" />
+
+        <Button Text="C" Grid.Row="1" Grid.Column="0" Style="{StaticResource ClearButton}" Clicked="OnClearClicked" />
+        <Button Text="( )" Grid.Row="1" Grid.Column="1" Style="{StaticResource OperatorButton}" Clicked="OnOperatorClicked" />
+        <Button Text="%" Grid.Row="1" Grid.Column="2" Style="{StaticResource OperatorButton}" Clicked="OnOperatorClicked" />
+        <Button Text="÷" Grid.Row="1" Grid.Column="3" Style="{StaticResource OperatorButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="7" Grid.Row="2" Grid.Column="0" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="8" Grid.Row="2" Grid.Column="1" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="9" Grid.Row="2" Grid.Column="2" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="×" Grid.Row="2" Grid.Column="3" Style="{StaticResource OperatorButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="4" Grid.Row="3" Grid.Column="0" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="5" Grid.Row="3" Grid.Column="1" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="6" Grid.Row="3" Grid.Column="2" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="-" Grid.Row="3" Grid.Column="3" Style="{StaticResource OperatorButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="1" Grid.Row="4" Grid.Column="0" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="2" Grid.Row="4" Grid.Column="1" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="3" Grid.Row="4" Grid.Column="2" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="+" Grid.Row="4" Grid.Column="3" Style="{StaticResource OperatorButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="+/-" Grid.Row="5" Grid.Column="0" Style="{StaticResource NumericButton}" Clicked="OnOperatorClicked" />
+        <Button Text="0" Grid.Row="5" Grid.Column="1" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="." Grid.Row="5" Grid.Column="2" Style="{StaticResource NumericButton}" Clicked="OnDigitClicked" />
+        <Button Text="=" Grid.Row="5" Grid.Column="3" Style="{StaticResource EqualsButton}" Clicked="OnEqualsClicked" />
+
+    </Grid>
+</ContentPage>
